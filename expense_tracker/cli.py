@@ -6,6 +6,8 @@ from expense_tracker.reports import get_financial_summary
 from expense_tracker.reports import get_expenses_by_category
 from expense_tracker.reports import get_monthly_report
 from expense_tracker.export import export_transactions
+from expense_tracker.config import CURRENCY, DEFAULT_EXPORT_PATH
+
 
 def show_menu():
     """Display the main menu of the expense tracker."""
@@ -122,7 +124,7 @@ def update_category_menu(db):
 
 
 def parse_amount(amount_text):
-    """Convert a positive euro amount to integer cents."""
+    """Convert a positive amount to integer cents."""
     try:
         amount = Decimal(amount_text.strip())
     except InvalidOperation:
@@ -149,7 +151,7 @@ def add_transaction_menu(db):
     view_categories_menu(db)
 
     category_id = int(input("Enter category ID: "))
-    amount_cents = parse_amount(input("Enter amount (EUR): "))
+    amount_cents = parse_amount(input(f"Enter amount ({CURRENCY}): "))
     transaction_type = input("Enter type (income/expense): ").strip().lower()
     date = input("Enter date (YYYY-MM-DD): ").strip()
     description = input("Enter description (optional): ").strip()
@@ -184,7 +186,7 @@ def view_transactions_menu(db):
         print(
             f"ID: {transaction_id} | "
             f"Category: {category} | "
-            f"Amount: {amount:.2f} EUR | "
+            f"Amount: {amount:.2f} {CURRENCY} | "
             f"Type: {transaction_type} | "
             f"Date: {date} | "
             f"Description: {description or '-'}"
@@ -204,7 +206,7 @@ def update_transaction_menu(db):
     view_categories_menu(db)
 
     category_id = int(input("Enter new category ID: "))
-    amount_cents = parse_amount(input("Enter new amount (EUR): "))
+    amount_cents = parse_amount(input(f"Enter new amount ({CURRENCY}): "))
     transaction_type = input("Enter new type (income/expense): ").strip().lower()
     date = input("Enter new date (YYYY-MM-DD): ").strip()
     description = input("Enter new description (optional): ").strip()
@@ -231,9 +233,9 @@ def financial_summary_menu(db):
     balance = Decimal(summary["balance"]) / 100
 
     print("\nFinancial Summary:")
-    print(f"Total income: {income:.2f} EUR")
-    print(f"Total expenses: {expenses:.2f} EUR")
-    print(f"Balance: {balance:.2f} EUR")
+    print(f"Total income: {income:.2f} {CURRENCY}")
+    print(f"Total expenses: {expenses:.2f} {CURRENCY}")
+    print(f"Balance: {balance:.2f} {CURRENCY}")
     
 
 def expenses_by_category_menu(db):
@@ -248,7 +250,7 @@ def expenses_by_category_menu(db):
 
     for category, amount_cents in sorted(expenses.items()):
         amount = Decimal(amount_cents) / 100
-        print(f"{category}: {amount:.2f} EUR")
+        print(f"{category}: {amount:.2f} {CURRENCY}")
 
         
 def monthly_report_menu(db):
@@ -263,17 +265,17 @@ def monthly_report_menu(db):
     balance = Decimal(report["balance"]) / 100
 
     print(f"\nMonthly Report ({year:04d}-{month:02d}):")
-    print(f"Total income: {income:.2f} EUR")
-    print(f"Total expenses: {expenses:.2f} EUR")
-    print(f"Balance: {balance:.2f} EUR")
+    print(f"Total income: {income:.2f} {CURRENCY}")
+    print(f"Total expenses: {expenses:.2f} {CURRENCY}")
+    print(f"Balance: {balance:.2f} {CURRENCY}")
     
 
 def export_transactions_menu(db):
     """Export financial transactions to a CSV file."""
-    file_path = input("Enter CSV file path: ").strip()
+    file_path = input(f"Enter CSV file path [{DEFAULT_EXPORT_PATH}]: ").strip()
 
     if not file_path:
-        raise ValueError("File path cannot be empty.")
+      file_path = DEFAULT_EXPORT_PATH
 
     count = export_transactions(db, file_path)
 

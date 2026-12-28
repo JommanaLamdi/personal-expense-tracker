@@ -1,5 +1,6 @@
 import csv
 from decimal import Decimal
+from expense_tracker.config import CURRENCY
 
 
 def export_transactions(db, file_path):
@@ -13,7 +14,7 @@ def export_transactions(db, file_path):
         writer.writerow([
             "ID",
             "Category",
-            "Amount (EUR)",
+            f"Amount ({CURRENCY})",
             "Type",
             "Date",
             "Description"
