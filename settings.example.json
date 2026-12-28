@@ -1,0 +1,6 @@
+
+{
+    "database_path": "expenses.db",
+    "currency": "EUR",
+    "default_export_path": "transactions.csv"
+}

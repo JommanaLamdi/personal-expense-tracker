@@ -226,3 +226,5 @@ __marimo__/
 *.db
 *.db-*
 .spyproject/
+# Local configuration file
+settings.json
