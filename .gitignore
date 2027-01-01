@@ -228,3 +228,4 @@ __marimo__/
 .spyproject/
 # Local configuration file
 settings.json
+transactions.csv
