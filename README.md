@@ -153,6 +153,21 @@ personal-expense-tracker/
 └── README.md
 ```
 
+
+
+## Sample Database
+
+The sample database (`expenses.db`) is attached separately
+to the project submission on Toledo.
+
+To use the sample data, place the database file in the
+root directory of the project, next to `main.py`,
+before running the application.
+
+The application was tested with Python 3.14.7.
+
+
 ## Author
 
 Jummana abuLamddi
+
